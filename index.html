@@ -3585,7 +3585,7 @@ function tmapLetter(n, x, y) {
 function tmapLegend() {
   const el = document.getElementById('tmapLegend'); if (!el) return;
   const used = Object.keys(tmapGrp).map(k => tmapGrp[k]).filter((v, i, a) => a.indexOf(v) === i).sort();
-  el.innerHTML = used.length > 1 ? used.map(g => `<span style="display:inline-flex;align-items:center;gap:0.3rem;margin-right:0.7rem"><i style="width:0.9rem;height:0.9rem;border-radius:50%;border:3px solid ${TMAP_COLORS[g]};display:inline-block"></i><b>${'ABC'[g]}</b> ${tmapGrpName[g] || ''}</span>`).join('') : '';
+  el.innerHTML = used.length > 1 ? used.map(g => `<span style="display:inline-flex;align-items:center;gap:0.3rem;margin-right:0.7rem"><i style="width:0.9rem;height:0.9rem;border-radius:50%;border:3px solid ${TMAP_COLORS[g]};display:inline-block"></i>${tmapGrpName[g] || ''}</span>`).join('') : '';
 }
 function tmapShow() {
   tmapLegend();
